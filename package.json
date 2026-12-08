@@ -9,10 +9,28 @@
   "scripts": {
     "test": "node --test"
   },
-  "keywords": ["dotenv", "env", "security", "cli", "validation", "devops"],
+  "keywords": [
+    "dotenv",
+    "env",
+    "security",
+    "cli",
+    "validation",
+    "devops"
+  ],
   "author": "rfc1180 <249310609+rfc1180@users.noreply.github.com>",
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/rfc1180/envguard#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rfc1180/envguard.git"
   }
 }
