@@ -1,6 +1,17 @@
 # envguard
 
+[![CI](https://github.com/rfc1180/envguard/actions/workflows/ci.yml/badge.svg)](https://github.com/rfc1180/envguard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Zero-dependency Node.js CLI to validate `.env` files against `.env.example`, catch leaked secrets in templates, check `*_URL` / `*_PORT` formats, and generate sanitized `.env.example` files.
+
+```text
+$ envguard check --env .env --example .env.example
+[ERROR] Missing required key in .env: STRIPE_WEBHOOK_SECRET
+[WARN]  Potential real secret in .env.example: OPENAI_API_KEY
+[ERROR] Invalid port for APP_PORT: "abc"
+Checked 14 keys — 2 errors, 1 warning
+```
 
 ## Features
 
@@ -9,17 +20,20 @@ Zero-dependency Node.js CLI to validate `.env` files against `.env.example`, cat
 - **Template leak detection** — flags real API keys accidentally committed to `.env.example`.
 - **Sanitized generator** — `envguard gen` masks secrets and internal URLs automatically.
 
-## Usage
+## Install & Usage
 
 ```bash
+# Install globally from GitHub
+npm install -g github:rfc1180/envguard
+
 # Validate .env against .env.example
-npx envguard check --env .env --example .env.example
+envguard check --env .env --example .env.example
 
 # JSON output for CI pipelines
-npx envguard check --json --strict
+envguard check --json --strict
 
 # Generate a safe .env.example from your local .env
-npx envguard gen --env .env --out .env.example
+envguard gen --env .env --out .env.example
 ```
 
 ## License
