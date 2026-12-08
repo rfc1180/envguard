@@ -36,6 +36,11 @@ envguard check --json --strict
 envguard gen --env .env --out .env.example
 ```
 
+## Related
+
+- [mcplint](https://github.com/rfc1180/mcplint) — MCP config linter & tool token-budget auditor
+- [sqlitediff](https://github.com/rfc1180/sqlitediff) — SQLite schema/data diff & SQL migration generator
+
 ## License
 
 MIT
